@@ -3,6 +3,7 @@
 <head>
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- PG크로스브라우징필수내용 -->
     <meta http-equiv="Cache-Control" content="no-cache" />
@@ -23,11 +24,13 @@
     <!--@css(/layout/basic/css/ec-base-box.css)-->
     <!--@css(/layout/basic/css/ec-base-table.css)-->
     <!--@css(/layout/basic/css/ec-base-desc.css)-->
+    <!--@css(/layout/basic/css/renewal.css)-->
 
     <!--@js(/layout/basic/js/basic.js)-->
     <!--@js(/js/common.js)-->
     <!--@js(/js/module/layout/quick_view.js)-->
     <!--@js(/js/login_redirect.js)-->
+    <!--@js(/layout/basic/js/mobile-menu.js)-->
 </head>
 <body id="main">
 <div id="skipNavigation">
@@ -127,6 +130,18 @@
         <a module="Layout_bookmark" href="/link/bookmark.html" target="_blank" onclick="winPop(this.href); return false;"><span>즐겨찾기</span></a>
         <a module="Layout_shortcut" href="/link/shortcut.html" target="_blank" onclick="winPop(this.href); return false;">바로가기</a>
     </div>
+
+    <!-- 모바일 햄버거 버튼 -->
+    <button
+        type="button"
+        class="mobile-menu-btn"
+        aria-label="메뉴 열기"
+        aria-expanded="false"
+        aria-controls="mobileMenuDrawer">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
 </div>
 </div><hr class="layout" />
 
@@ -400,5 +415,47 @@
     <!--@css(/css/module/layout/conversionpc.css)-->
     <a href="{$mobile_url}">모바일 화면보기</a>
 </div>
+
+<!-- 모바일 메뉴 overlay -->
+<div class="mobile-menu-overlay" aria-hidden="true"></div>
+
+<!-- 모바일 drawer 메뉴 -->
+<nav
+    id="mobileMenuDrawer"
+    class="mobile-menu-drawer"
+    aria-hidden="true"
+    aria-label="모바일 메뉴">
+    <div class="drawer-header">
+        <span class="drawer-title">메뉴</span>
+        <button
+            type="button"
+            class="drawer-close"
+            aria-label="메뉴 닫기">
+            <span class="blind">닫기</span>
+        </button>
+    </div>
+    <div class="drawer-body">
+        <div class="drawer-section">
+            <p class="drawer-section-title">카테고리</p>
+            <ul class="drawer-nav-list">
+                <!-- mobile-menu.js에서 header .special 링크를 복사하여 동적 생성 -->
+            </ul>
+        </div>
+        <div class="drawer-section">
+            <p class="drawer-section-title">쇼핑</p>
+            <ul class="drawer-nav-list drawer-account-list">
+                <!-- mobile-menu.js에서 동적 생성 -->
+            </ul>
+        </div>
+        <div class="drawer-section">
+            <ul class="drawer-nav-list">
+                <li><a href="/member/login.html">로그인</a></li>
+                <li><a href="/member/join.html">회원가입</a></li>
+                <li><a href="/board/index.html">게시판</a></li>
+                <li><a href="/shopinfo/company.html">회사소개</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
 </body>
 </html>

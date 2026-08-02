@@ -10,5 +10,6 @@
 .kakao_login .item { margin:0 12px 30px; border-top:1px solid #e9e9e9; }
 .kakao_login .item:first-child { border-top:0; }
 .kakao_login .button [class^="btn"] { overflow:hidden; display:block; text-align:center; padding:0 10px; font-size:14px; font-family:굴림; font-weight:bold; line-height:50px; vertical-align:middle; text-decoration:none; white-space:nowrap; border-radius:2px; box-sizing:border-box; cursor:pointer; }
-.kakao_login .button .btnKakaoSubmit { color:#fff; background-color:#4a5164; }
+/* #4a5164 → #242424(brand-color) */
+.kakao_login .button .btnKakaoSubmit { color:#fff; background-color:#242424; }
 .kakao_login .button .btnKakaoJoin { color:#333; background-color:#ffe500; }

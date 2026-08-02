@@ -1,7 +1,8 @@
 .xans-product-menupackage { margin:0 0 27px; }
 .xans-product-menupackage .title { min-height:30px; margin:10px 0 20px; }
 .xans-product-menupackage .title .banner { margin:0 0 20px; }
-.xans-product-menupackage .title h2 { color:#4a5164; font-size:16px; }
+/* #4a5164 → #242424(brand-color). 상품목록 전용 제목이므로 텍스트 컬러만 변경 */
+.xans-product-menupackage .title h2 { color:#242424; font-size:16px; }
 .xans-product-menupackage .title h2,
 .xans-product-menupackage .title .likeButton { display:inline-block; vertical-align:middle; }
 .xans-product-menupackage .title .likeButton button { margin:0 0 0 10px; padding:0 0 0 20px; height:16px; font-family:verdana; color:#9a9a9a; letter-spacing:-1px; background:none; }

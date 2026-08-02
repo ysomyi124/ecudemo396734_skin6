@@ -4,7 +4,9 @@
 #header { position:relative; border-bottom:1px solid #d8d8d8;  }
 #header:before { position:absolute; top:35px; left:0; content:""; width:100%; height:0; border-top:1px solid #d8d8d8; }
 #header:after { position:absolute; bottom:45px; left:0; content:""; width:100%; height:0; border-top:1px solid #d8d8d8; }
-#header .inner { position:relative; width:1218px; margin:0 auto; *zoom:1; }
+/* #header .inner 고정 너비 → renewal.css에서 반응형으로 재정의 */
+/* #header .inner { position:relative; width:1218px; margin:0 auto; *zoom:1; } */
+#header .inner { position:relative; *zoom:1; }
 #header .inner:after { content:""; display:block; clear:both; }
 #header .topArea { height:112px; padding:83px 0 0; text-align:center; *zoom:1; }
 #header .topArea:after { content:""; display:block; clear:both; }
@@ -19,10 +21,23 @@
 #header .link > span img { vertical-align:middle; }
 #header .link .xans-layout-bookmark span { padding-left:17px; background:url("//img.echosting.cafe24.com/skin/base/layout/ico_bookmark.png") no-repeat 0 1px; }
 
-#wrap { position:relative; width:1460px; margin:27px auto 0; }
-#container { width:1218px; margin:0 auto; *zoom:1; }
+/*
+    레이아웃 구조 주석 처리 - renewal.css에서 반응형으로 재정의
+    아래 원본 코드는 기능 호환성을 위해 참조용으로 유지
+*/
+/* #wrap { position:relative; width:1460px; margin:27px auto 0; } */
+/* #container { width:1218px; margin:0 auto; *zoom:1; } */
+/* #sidebar { float:left; width:180px; } */
+/* #contents { float:right; width:1014px; } */
+
+#wrap { position:relative; }
+#container { *zoom:1; }
 #container:after { content:""; display:block; clear:both; }
-#sidebar { float:left; width:180px; }
+
+/*
+    Cafe24 sidebar 기능 호환성을 위해 마크업은 유지하고 레이아웃에서 제외.
+    (renewal.css에서 display:none으로 처리됨)
+*/
 #sidebar .banner { padding:0 0 20px; border-bottom:1px solid #e8e8e8; }
 #sidebar .banner p a { display:block; position:relative; height:20px; margin:0 0 0 10px; padding:10px 0 10px 25px; font-size:13px; font-weight:bold; line-height:20px; }
 #sidebar .banner [class*="Banner"]:before {  position:absolute; top:11px; left:0;  content:""; display:block; width:20px; height:20px; background:url("//img.echosting.cafe24.com/skin/base/layout/sfix_sidebar_banner.png") no-repeat; }
@@ -33,7 +48,6 @@
   #sidebar .banner p a.couponzoneBanner:before { background-position:-50px -50px; }
   #sidebar .banner p a.calendarBanner:before { background-position:-100px -50px; }
 #sidebar .banner [class*="Banner"]:hover { text-decoration:none; }
-#contents { float:right; width:1014px; }
 #contents .visual img { max-width:100%; }
 #banner { position:absolute; top:0; left:0; width:90px; }
 #quick { position:absolute; top:0; right:0; width:90px; }
@@ -41,7 +55,9 @@
 
 #footer { position:relative; margin:40px 0 0 0; border-top:1px solid #e8e8e8;  border-bottom:45px solid #e8e8e8; }
 #footer:before { position:absolute; top:44px; left:0; content:""; width:100%; height:0; border-bottom:1px solid #e8e8e8; }
-#footer .inner { overflow:hidden; position:relative; width:1218px; margin:0 auto -45px; *zoom:1; }
+/* #footer .inner 고정 너비 → renewal.css에서 반응형으로 재정의 */
+/* #footer .inner { overflow:hidden; position:relative; width:1218px; margin:0 auto -45px; *zoom:1; } */
+#footer .inner { overflow:hidden; position:relative; *zoom:1; }
 #footer .inner:after {  content:""; display:block; clear:both; }
 
 /* Main */
@@ -59,7 +75,7 @@
 .path li strong,
 .path li strong a { color:#2e2e2e; }
 
-/* 타이틀 */
+/* 타이틀 - renewal.css에서 반응형 오버라이드됨 */
 .titleArea { min-height:30px; margin:10px 0 20px; border-bottom:1px solid #e8e8e8; }
 .titleArea h2 { display:inline-block; color:#2e2e2e; font-size:16px; *display:inline; }
 .titleArea p { display:inline-block; position:relative; margin:0 0 0 6px; padding:0 0 0 10px; color:#939393; *display:inline; }
@@ -67,6 +83,7 @@
 .titleArea ul { padding:5px 0; color:#939393; line-height:18px; }
 .titleArea ul li { position:relative; padding:0 0 0 9px; }
 .titleArea ul li:before { display:block; position: absolute; top:50%; left:0; content:""; width:2px; height:2px; margin:-2px 0 0 0; background:#939393; }
+/* 게시판 메인 h3 색상 - #626672는 #4a5164 계열이 아니므로 유지 */
 
 /* 게시판 메인 */
 .boardMain { overflow:hidden; *zoom:1; }

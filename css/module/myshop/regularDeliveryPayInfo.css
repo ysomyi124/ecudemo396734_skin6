@@ -8,7 +8,8 @@
 .regularDeliveryPayInfo .ec-base-box .information .content { position:relative;}
 .regularDeliveryPayInfo .ec-base-box .information .content::after { content:""; position: absolute; width:1px; height:100%; top:0; left:-1px; background:#DFDFDF;}
 .regularDeliveryPayInfo .ec-base-box .button { padding:0 0 0 10px; }
-.regularDeliveryPayInfo .ec-base-box .button > .btnEm { padding:6px 10px; background:#4a5164; }
+/* #4a5164 → #242424(brand-color) */
+.regularDeliveryPayInfo .ec-base-box .button > .btnEm { padding:6px 10px; background:#242424; }
 .regularDeliveryPayInfo .ec-base-box .button > .btnNormal { padding:6px 10px; border:1px solid #b4b4b4; }
 .regularDeliveryPayInfo .ec-base-box:after { content:''; display:block; clear:both; }
 .regularDeliveryPayInfo ul { margin:10px 0 0; color:#939393; line-height:1.5; }

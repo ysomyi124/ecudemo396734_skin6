@@ -11,7 +11,8 @@ li { list-style:none; }
 .xans-estimate-print li { padding:0 0 0 9px; background:url("//img.echosting.cafe24.com/skin/base/common/ico_dash.gif") no-repeat 0 7px; }
 .xans-estimate-print p { float:right; width:257px; }
 .xans-estimate-print p [class^='btn'] { position:relative; display:inline-block; box-sizing:border-box; width:80px; height:80px; padding:54px 2px 4px; font-weight:bold; font-size:12px; line-height:18px; color:#fff; text-decoration:none; text-align:center; vertical-align:middle; word-spacing:-0.5px; letter-spacing:0; border:1px solid transparent; border-radius:2px; }
-.xans-estimate-print p .btnPrint { background-color:#4a5164; }
+/* #4a5164 → #242424(brand-color) */
+.xans-estimate-print p .btnPrint { background-color:#242424; }
 .xans-estimate-print p .btnDownload { background-color:#84868b; }
 .xans-estimate-print p .btnEmail { background-color:#84868b; }
 .xans-estimate-print p [class^='btn'] img { position:absolute; top:14px; left:50%; margin:0 0 0 -16px; }

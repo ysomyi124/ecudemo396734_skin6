@@ -1,14 +1,23 @@
-.ec-base-table table { position:relative; margin:10px 0 0; border:1px solid #d7d5d5; border-top:0; color:#fff; line-height:1.5; }
+/*
+    ec-base-table 기본 스타일 - renewal.css에서 border를 제거하고 현대적으로 재정의됨.
+    기존 코드는 호환성을 위해 주석 처리 후 유지.
+*/
+/* .ec-base-table table { position:relative; margin:10px 0 0; border:1px solid #d7d5d5; border-top:0; color:#fff; line-height:1.5; } */
+.ec-base-table table { position:relative; margin:10px 0 0; border:0; border-top:0; color:#353535; line-height:1.5; }
   .ec-base-table.gLayoutFixed table { table-layout:fixed; }
   .ec-base-table.gLayoutFixed .gLayoutAuto table { table-layout:auto; }
-.ec-base-table table:before { position:absolute; top:0; left:0; display:block; content:""; width:100%; height:1px; background:#d7d5d5; }
-.ec-base-table thead th { padding:11px 0 10px; border-left:1px solid #dfdfdf; border-bottom:1px solid #dfdfdf; color:#353535; vertical-align:middle; font-weight:normal; background:#fbfafa; }
-.ec-base-table tbody th { padding:11px 0 10px 18px; border:1px solid #dfdfdf; border-bottom-width:0; color:#353535; text-align:left; font-weight:normal; background-color:#fbfafa; }
+/* .ec-base-table table:before { position:absolute; top:0; left:0; display:block; content:""; width:100%; height:1px; background:#d7d5d5; } */
+.ec-base-table table:before { display:none; }
+/* .ec-base-table thead th { padding:11px 0 10px; border-left:1px solid #dfdfdf; border-bottom:1px solid #dfdfdf; color:#353535; vertical-align:middle; font-weight:normal; background:#fbfafa; } */
+.ec-base-table thead th { padding:14px 10px; border:0; border-bottom:1px solid #eeeeee; color:#353535; vertical-align:middle; font-weight:500; background:#fafafa; }
+/* .ec-base-table tbody th { padding:11px 0 10px 18px; border:1px solid #dfdfdf; border-bottom-width:0; color:#353535; text-align:left; font-weight:normal; background-color:#fbfafa; } */
+.ec-base-table tbody th { padding:16px 16px; border:0; border-bottom:1px solid #eeeeee; color:#353535; text-align:left; font-weight:500; background-color:#fafafa; }
 .ec-base-table th { word-break:break-all; word-wrap:break-word; }
 .ec-base-table th:first-child { border-left:0; }
-.ec-base-table td { padding:11px 10px 10px; border-top:1px solid #dfdfdf; color:#353535; vertical-align:middle; word-break:break-all; word-wrap:break-word; }
+/* .ec-base-table td { padding:11px 10px 10px; border-top:1px solid #dfdfdf; color:#353535; vertical-align:middle; word-break:break-all; word-wrap:break-word; } */
+.ec-base-table td { padding:16px 10px; border:0; border-bottom:1px solid #eeeeee; color:#353535; vertical-align:middle; word-break:break-all; word-wrap:break-word; }
 .ec-base-table td.clear { padding:0 !important; border:0 !important; }
-.ec-base-table tr.payDetail td { padding:21px 10px 20px 0; background:#fbfafa; }
+.ec-base-table tr.payDetail td { padding:20px 16px; background:#fafafa; }
 
 /* horizontal */
   /* typeWrite */
@@ -17,18 +26,18 @@
 
 /* vertical */
   /* typeList */
-    .ec-base-table.typeList table { border-top:1px solid #d7d5d5; }
+    .ec-base-table.typeList table { border-top:1px solid #eeeeee; }
     .ec-base-table.typeList table:before { display:none; }
-    .ec-base-table.typeList td { padding:8px 10px 7px; }
-    .ec-base-table.typeList tfoot td { padding:15px 10px 17px; background:#fbfafa; }
-    .ec-base-table .message { border:1px solid #d7d5d5; padding:50px 0; text-align:center; color:#757575; font-weight:bold; }
-    .ec-base-table table + .message { margin:-1px 0 0; }
-    .ec-base-table table td.message { padding:50px 0; }
+    .ec-base-table.typeList td { padding:14px 10px; }
+    .ec-base-table.typeList tfoot td { padding:16px 10px; background:#fafafa; }
+    .ec-base-table .message { border:0; padding:56px 0; text-align:center; color:#8a8a8a; font-weight:normal; }
+    .ec-base-table table + .message { margin:0; }
+    .ec-base-table table td.message { padding:56px 0; }
     .ec-base-table .scroll .message { border:0; }
   /* scroll */
-    .ec-base-table.typeList .head td { padding:11px 0 10px; border-left:1px solid #dfdfdf; border-bottom:1px solid #dfdfdf; color:#353535; vertical-align:middle; text-align:center; background:#fbfafa; }
+    .ec-base-table.typeList .head td { padding:14px 0; border:0; border-bottom:1px solid #eeeeee; color:#353535; vertical-align:middle; text-align:center; background:#fafafa; }
     .ec-base-table.typeList .head td:first-child { border-left:0; }
-    .ec-base-table.typeList .scroll { position:relative; overflow-x:hidden; overflow-y:scroll; max-height:185px; min-height:100px; border:1px solid #d7d5d5; border-top-width:0; margin-top:-1px; }
+    .ec-base-table.typeList .scroll { position:relative; overflow-x:hidden; overflow-y:scroll; max-height:185px; min-height:100px; border:1px solid #eeeeee; border-top-width:0; margin-top:-1px; }
     .ec-base-table.typeList .scroll table { border:0; margin:0; }
     .ec-base-table.typeList .scroll table:before { display:none; }
     .ec-base-table.typeList .scroll .message { border: 0; }
@@ -48,10 +57,10 @@
     .ec-base-table.typeClear td { border:0 none; background:none; }
     .ec-base-table.typeClear th { font-weight:bold; }
   /* border */
-    .ec-base-table.gBorder td { border-left:1px solid #dfdfdf; }
+    .ec-base-table.gBorder td { border-left:0; }
     .ec-base-table.gBorder td:first-child { border-left:0; }
     .ec-base-table.gBorder td.gClearLine { border-left:0; }
-    .ec-base-table.typeList.gBorder tbody td { border-color:#eee; }
+    .ec-base-table.typeList.gBorder tbody td { border-color:#eeeeee; }
   /* align */
     .ec-base-table .left { text-align:left; }
     .ec-base-table .center { text-align:center; }

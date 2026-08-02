@@ -1,0 +1,1244 @@
+@charset "utf-8";
+
+/* ============================================================
+   Skin6 Design Renewal - 공통 디자인 시스템
+   ============================================================ */
+
+/* ─── 1. Pretendard 웹폰트 ─── */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css");
+
+/* ─── 2. 디자인 변수 ─── */
+:root {
+    --brand-color: #242424;
+    --brand-color-hover: #3a3a3a;
+    --brand-color-active: #111111;
+
+    --color-white: #ffffff;
+    --color-black: #111111;
+    --color-text: #242424;
+    --color-text-secondary: #666666;
+    --color-text-muted: #8a8a8a;
+
+    --color-border: #e5e5e5;
+    --color-border-light: #eeeeee;
+    --color-background: #ffffff;
+    --color-background-subtle: #fafafa;
+
+    --page-padding-desktop: clamp(32px, 4vw, 72px);
+    --page-padding-tablet: 28px;
+    --page-padding-mobile: 20px;
+
+    --content-max-width: 1440px;
+
+    --radius-small: 5px;
+    --radius-medium: 8px;
+    --radius-round: 999px;
+
+    --input-height: 48px;
+    --button-height: 48px;
+
+    --transition-base: 0.25s ease;
+}
+
+/* ─── 3. 기본 리셋 오버라이드 ─── */
+html {
+    box-sizing: border-box;
+}
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+/* body 고정 너비 해제 및 폰트 적용 */
+body {
+    min-width: 0 !important;
+    font-family:
+        "Pretendard Variable",
+        Pretendard,
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        "Noto Sans KR",
+        Arial,
+        sans-serif !important;
+    font-size: clamp(14px, 1vw, 16px);
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--color-text) !important;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* 이미지 반응형 */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ─── 4. 접근성 숨김 클래스 ─── */
+.blind,
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* ─── 5. 레이아웃 구조 ─── */
+
+/* #wrap 고정 너비 해제 */
+#wrap {
+    width: 100% !important;
+    margin: 27px 0 0 !important;
+    position: relative;
+}
+
+/* 헤더 inner 고정 너비 해제 */
+#header .inner {
+    width: 100% !important;
+    max-width: var(--content-max-width);
+    margin-inline: auto;
+    padding-inline: var(--page-padding-desktop);
+    box-sizing: border-box;
+}
+
+/* #container 단일 컬럼 */
+#container {
+    width: 100% !important;
+    min-width: 0 !important;
+    display: block !important;
+    margin: 0 auto;
+}
+
+/*
+    Cafe24 기본 sidebar 영역.
+    기능 호환성(JavaScript 참조 등)을 위해 마크업은 유지하고 레이아웃에서 제외.
+*/
+#sidebar {
+    display: none !important;
+    float: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* #contents 전체 너비 단일 컬럼 */
+#contents {
+    float: none !important;
+    width: 100% !important;
+    max-width: var(--content-max-width);
+    margin-inline: auto !important;
+    padding-inline: var(--page-padding-desktop);
+    box-sizing: border-box !important;
+}
+
+/* #quick 플로팅 배너 - 반응형에서 위치 재조정 */
+#quick {
+    position: static !important;
+    width: auto !important;
+}
+
+/* 푸터 inner 고정 너비 해제 */
+#footer .inner {
+    width: 100% !important;
+    max-width: var(--content-max-width);
+    margin-inline: auto;
+    padding-inline: var(--page-padding-desktop);
+    box-sizing: border-box;
+}
+
+/* 태블릿 */
+@media (max-width: 1024px) {
+    #header .inner,
+    #contents,
+    #footer .inner {
+        padding-inline: var(--page-padding-tablet);
+    }
+}
+
+/* 모바일 */
+@media (max-width: 767px) {
+    #header .inner,
+    #contents,
+    #footer .inner {
+        padding-inline: var(--page-padding-mobile);
+    }
+
+    #wrap {
+        margin-top: 0 !important;
+    }
+}
+
+/* 가로 스크롤 방지 */
+#header,
+#wrap,
+#container,
+#footer {
+    overflow-x: hidden;
+}
+
+/* ─── 6. 반응형 폰트 계층 ─── */
+
+/* 폼/표/버튼 폰트 패밀리 통일 */
+input,
+select,
+textarea,
+button {
+    font-family:
+        "Pretendard Variable",
+        Pretendard,
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        "Noto Sans KR",
+        Arial,
+        sans-serif !important;
+}
+
+.titleArea h2,
+.page-title {
+    font-size: clamp(20px, 2vw, 28px);
+    line-height: 1.3;
+}
+
+.section-title {
+    font-size: clamp(18px, 1.7vw, 26px);
+    line-height: 1.35;
+}
+
+.ec-base-table table,
+.ec-base-table th,
+.ec-base-table td {
+    font-size: clamp(14px, 0.9vw, 16px);
+}
+
+.caption,
+.help,
+.txtInfo,
+.txtWarn {
+    font-size: clamp(12px, 0.8vw, 14px);
+}
+
+/* 숫자 영역 tabular-nums */
+.price,
+.discount,
+[class*="price"],
+[class*="amount"],
+[class*="count"],
+[class*="Phone"],
+[class*="phone"],
+[class*="order"],
+.txtNum {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ─── 7. 탐색경로 (.path) ─── */
+.path {
+    overflow: visible;
+    height: auto;
+    line-height: 1.5;
+    padding: 8px 0;
+}
+
+/* 모바일에서 .path 숨김 (메인·상품목록·상품상세 페이지 제외) */
+@media (max-width: 767px) {
+    body:not(#main):not(.page-product-list):not(.page-product-detail) .path {
+        display: none !important;
+    }
+}
+
+/* ─── 8. titleArea 공통 디자인 ─── */
+.titleArea {
+    position: relative;
+    min-height: 30px;
+    margin: 24px 0 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-border-light);
+    text-align: center;
+}
+
+.titleArea h2 {
+    display: inline-block;
+    color: var(--color-text);
+    font-size: clamp(20px, 2vw, 28px) !important;
+    font-weight: 600;
+}
+
+.titleArea p {
+    display: inline-block;
+    position: relative;
+    margin: 0 0 0 6px;
+    padding: 0 0 0 10px;
+    color: var(--color-text-secondary);
+}
+
+/* 모바일 titleArea - 이전 버튼 포함 그리드 레이아웃 */
+@media (max-width: 767px) {
+    body:not(#main):not(.page-product-list):not(.page-product-detail) .titleArea {
+        display: grid !important;
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        align-items: center;
+        text-align: center;
+        margin: 0;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--color-border-light);
+    }
+
+    body:not(#main):not(.page-product-list):not(.page-product-detail) .titleArea h2 {
+        grid-column: 2;
+        text-align: center;
+        font-size: 16px !important;
+        font-weight: 600;
+    }
+
+    /* titleArea 안의 서브텍스트는 모바일에서 숨김 */
+    body:not(#main):not(.page-product-list):not(.page-product-detail) .titleArea > p:not(.page-back-button),
+    body:not(#main):not(.page-product-list):not(.page-product-detail) .titleArea > ul {
+        display: none !important;
+    }
+}
+
+/* ─── 9. 이전 버튼 ─── */
+.page-back-button {
+    display: none;
+    grid-column: 1;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--color-text);
+}
+
+.page-back-button::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    border-left: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translate(-30%, -50%) rotate(45deg);
+}
+
+.page-back-button:hover {
+    color: var(--brand-color-hover);
+}
+
+.page-back-button:focus-visible {
+    outline: 2px solid rgba(36, 36, 36, 0.3);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+@media (max-width: 767px) {
+    body:not(#main):not(.page-product-list):not(.page-product-detail) .page-back-button {
+        display: flex;
+    }
+}
+
+/* ─── 10. 표(Table) 디자인 ─── */
+
+/* 메인/상품목록/상품상세 페이지 제외한 표 스타일 */
+body:not(#main):not(.page-product-list):not(.page-product-detail) .ec-base-table table {
+    border: 0 !important;
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin: 0 !important;
+}
+
+body:not(#main):not(.page-product-list):not(.page-product-detail) .ec-base-table table:before {
+    display: none !important;
+}
+
+body:not(#main):not(.page-product-list):not(.page-product-detail) .ec-base-table thead th {
+    padding: 16px !important;
+    background: var(--color-background-subtle) !important;
+    color: var(--color-text) !important;
+    font-weight: 500 !important;
+    text-align: center;
+    vertical-align: middle !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--color-border-light) !important;
+    border-left: 0 !important;
+}
+
+body:not(#main):not(.page-product-list):not(.page-product-detail) .ec-base-table tbody th {
+    padding: 18px 16px !important;
+    background: var(--color-background-subtle) !important;
+    color: var(--color-text) !important;
+    font-weight: 500 !important;
+    text-align: left;
+    vertical-align: middle !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--color-border-light) !important;
+}
+
+body:not(#main):not(.page-product-list):not(.page-product-detail) .ec-base-table tbody td {
+    padding: 18px 16px !important;
+    background: var(--color-white) !important;
+    color: var(--color-text);
+    vertical-align: middle !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--color-border-light) !important;
+}
+
+body:not(#main):not(.page-product-list):not(.page-product-detail) .ec-base-table tbody tr:last-child th,
+body:not(#main):not(.page-product-list):not(.page-product-detail) .ec-base-table tbody tr:last-child td {
+    border-bottom: 0 !important;
+}
+
+body:not(#main):not(.page-product-list):not(.page-product-detail) .ec-base-table tfoot td {
+    padding: 16px !important;
+    border: 0 !important;
+    background: var(--color-background-subtle) !important;
+}
+
+/* 빈 목록 */
+body:not(#main):not(.page-product-list):not(.page-product-detail) .ec-base-table .message,
+body:not(#main):not(.page-product-list):not(.page-product-detail) .ec-base-table td.message {
+    padding: 56px 0 !important;
+    border: 0 !important;
+    text-align: center;
+    color: var(--color-text-muted);
+    font-weight: normal !important;
+}
+
+body:not(#main):not(.page-product-list):not(.page-product-detail) .ec-base-table table + .message {
+    margin: 0 !important;
+    border: 0 !important;
+}
+
+/* .payDetail 행 */
+body:not(#main):not(.page-product-list):not(.page-product-detail) .ec-base-table tr.payDetail td {
+    background: var(--color-background-subtle) !important;
+    border-bottom: 1px solid var(--color-border-light) !important;
+}
+
+/* typeList */
+body:not(#main):not(.page-product-list):not(.page-product-detail) .ec-base-table.typeList table {
+    border-top: 1px solid var(--color-border-light) !important;
+}
+
+/* 모바일 가로 스크롤 */
+@media (max-width: 767px) {
+    body:not(#main):not(.page-product-list):not(.page-product-detail) .ec-base-table {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        width: 100%;
+    }
+
+    body:not(#main):not(.page-product-list):not(.page-product-detail) .ec-base-table table {
+        min-width: 480px;
+    }
+
+    /* th 너비 고정 해제 */
+    body:not(#main):not(.page-product-list):not(.page-product-detail) .ec-base-table tbody th {
+        width: auto !important;
+    }
+}
+
+/* ─── 11. 입력 필드 ─── */
+body:not(#main):not(.page-product-list):not(.page-product-detail) input[type="text"],
+body:not(#main):not(.page-product-list):not(.page-product-detail) input[type="password"],
+body:not(#main):not(.page-product-list):not(.page-product-detail) input[type="email"],
+body:not(#main):not(.page-product-list):not(.page-product-detail) input[type="tel"],
+body:not(#main):not(.page-product-list):not(.page-product-detail) input[type="number"],
+body:not(#main):not(.page-product-list):not(.page-product-detail) input[type="search"] {
+    min-height: var(--input-height) !important;
+    height: auto !important;
+    padding: 0 14px !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-small) !important;
+    background: #ffffff !important;
+    color: var(--color-text) !important;
+    box-sizing: border-box !important;
+    line-height: normal !important;
+    font-size: clamp(14px, 0.9vw, 16px);
+    vertical-align: middle;
+}
+
+body:not(#main):not(.page-product-list):not(.page-product-detail) select {
+    min-height: var(--input-height) !important;
+    height: auto !important;
+    padding: 0 14px !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-small) !important;
+    background: #ffffff !important;
+    color: var(--color-text) !important;
+    box-sizing: border-box !important;
+    font-size: clamp(14px, 0.9vw, 16px);
+    vertical-align: middle;
+}
+
+body:not(#main):not(.page-product-list):not(.page-product-detail) textarea {
+    min-height: 140px;
+    padding: 14px !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-small) !important;
+    resize: vertical;
+    box-sizing: border-box !important;
+    line-height: 1.6;
+    font-size: clamp(14px, 0.9vw, 16px);
+}
+
+/* Focus */
+body:not(#main):not(.page-product-list):not(.page-product-detail) input[type="text"]:focus,
+body:not(#main):not(.page-product-list):not(.page-product-detail) input[type="password"]:focus,
+body:not(#main):not(.page-product-list):not(.page-product-detail) input[type="email"]:focus,
+body:not(#main):not(.page-product-list):not(.page-product-detail) input[type="tel"]:focus,
+body:not(#main):not(.page-product-list):not(.page-product-detail) input[type="number"]:focus,
+body:not(#main):not(.page-product-list):not(.page-product-detail) input[type="search"]:focus,
+body:not(#main):not(.page-product-list):not(.page-product-detail) select:focus,
+body:not(#main):not(.page-product-list):not(.page-product-detail) textarea:focus {
+    border-color: var(--brand-color) !important;
+    /* rgba 폴백 먼저 선언 */
+    outline: 2px solid rgba(36, 36, 36, 0.15) !important;
+    outline-offset: 1px;
+}
+
+/* Disabled */
+body:not(#main):not(.page-product-list):not(.page-product-detail) input:disabled,
+body:not(#main):not(.page-product-list):not(.page-product-detail) select:disabled,
+body:not(#main):not(.page-product-list):not(.page-product-detail) textarea:disabled {
+    background: var(--color-background-subtle) !important;
+    color: var(--color-text-muted) !important;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Readonly */
+body:not(#main):not(.page-product-list):not(.page-product-detail) input[readonly],
+body:not(#main):not(.page-product-list):not(.page-product-detail) textarea[readonly] {
+    background: var(--color-background-subtle) !important;
+    color: var(--color-text-secondary) !important;
+}
+
+/* 수량 input number 화살표 숨김 (Chrome/Safari/Firefox) */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* ─── 12. 체크박스 ─── */
+body:not(#main):not(.page-product-list):not(.page-product-detail) input[type="checkbox"] {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px;
+    margin: 0 !important;
+    border: 1px solid #d3d3d3 !important;
+    border-radius: 6px !important;
+    background: #ffffff !important;
+    cursor: pointer;
+    vertical-align: middle;
+    position: relative !important;
+    flex: 0 0 auto;
+    box-sizing: border-box !important;
+    display: inline-block !important;
+}
+
+body:not(#main):not(.page-product-list):not(.page-product-detail) input[type="checkbox"]:checked {
+    border-color: var(--brand-color) !important;
+    background-color: var(--brand-color) !important;
+}
+
+body:not(#main):not(.page-product-list):not(.page-product-detail) input[type="checkbox"]:checked::after {
+    content: "" !important;
+    position: absolute;
+    left: 7px;
+    top: 3px;
+    width: 5px;
+    height: 10px;
+    border: solid #ffffff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    display: block;
+}
+
+body:not(#main):not(.page-product-list):not(.page-product-detail) input[type="checkbox"]:focus-visible {
+    outline: 2px solid rgba(36, 36, 36, 0.25) !important;
+    outline-offset: 2px;
+}
+
+/* label + checkbox 정렬 */
+body:not(#main):not(.page-product-list):not(.page-product-detail) input[type="checkbox"] + label {
+    vertical-align: middle;
+    cursor: pointer;
+    margin: 0 4px 0 6px;
+}
+
+/* ─── 13. 공통 버튼 ─── */
+
+/* .btnNormal 계열 */
+body:not(#main):not(.page-product-list):not(.page-product-detail) [class^="btnNormal"],
+body:not(#main):not(.page-product-list):not(.page-product-detail) a[class^="btnNormal"],
+body:not(#main):not(.page-product-list):not(.page-product-detail) button[class^="btnNormal"] {
+    min-height: var(--button-height) !important;
+    padding: 12px 22px !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-small) !important;
+    background: #ffffff !important;
+    color: var(--color-text) !important;
+    font-family: inherit !important;
+    font-size: clamp(14px, 0.9vw, 16px) !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition:
+        background-color var(--transition-base),
+        border-color var(--transition-base),
+        color var(--transition-base) !important;
+    cursor: pointer;
+    text-decoration: none !important;
+    white-space: nowrap;
+    vertical-align: middle;
+    box-sizing: border-box !important;
+}
+
+body:not(#main):not(.page-product-list):not(.page-product-detail) [class^="btnNormal"]:not(.disabled):hover,
+body:not(#main):not(.page-product-list):not(.page-product-detail) a[class^="btnNormal"]:not(.disabled):hover {
+    background: #f5f5f5 !important;
+    border-color: #c8c8c8 !important;
+    text-decoration: none !important;
+}
+
+/* .btnSubmit 계열 - #4a5164 → var(--brand-color) */
+body:not(#main):not(.page-product-list):not(.page-product-detail) [class^="btnSubmit"],
+body:not(#main):not(.page-product-list):not(.page-product-detail) a[class^="btnSubmit"],
+body:not(#main):not(.page-product-list):not(.page-product-detail) button[class^="btnSubmit"] {
+    min-height: var(--button-height) !important;
+    padding: 12px 22px !important;
+    border: 1px solid var(--brand-color) !important;
+    border-radius: var(--radius-small) !important;
+    background: var(--brand-color) !important;
+    color: #ffffff !important;
+    font-family: inherit !important;
+    font-size: clamp(14px, 0.9vw, 16px) !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition:
+        background-color var(--transition-base),
+        border-color var(--transition-base) !important;
+    cursor: pointer;
+    text-decoration: none !important;
+    white-space: nowrap;
+    vertical-align: middle;
+    box-sizing: border-box !important;
+}
+
+body:not(#main):not(.page-product-list):not(.page-product-detail) [class^="btnSubmit"]:not(.disabled):hover,
+body:not(#main):not(.page-product-list):not(.page-product-detail) a[class^="btnSubmit"]:not(.disabled):hover {
+    border-color: var(--brand-color-hover) !important;
+    background: var(--brand-color-hover) !important;
+    text-decoration: none !important;
+}
+
+body:not(#main):not(.page-product-list):not(.page-product-detail) [class^="btnSubmit"]:active,
+body:not(#main):not(.page-product-list):not(.page-product-detail) a[class^="btnSubmit"]:active {
+    background: var(--brand-color-active) !important;
+    border-color: var(--brand-color-active) !important;
+}
+
+/* .btnEm 계열 */
+body:not(#main):not(.page-product-list):not(.page-product-detail) [class^="btnEm"],
+body:not(#main):not(.page-product-list):not(.page-product-detail) a[class^="btnEm"],
+body:not(#main):not(.page-product-list):not(.page-product-detail) button[class^="btnEm"] {
+    min-height: var(--button-height) !important;
+    padding: 12px 22px !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--radius-small) !important;
+    background: #84868b !important;
+    color: #ffffff !important;
+    font-family: inherit !important;
+    font-size: clamp(14px, 0.9vw, 16px) !important;
+    line-height: 1.4 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: background-color var(--transition-base) !important;
+    cursor: pointer;
+    text-decoration: none !important;
+    white-space: nowrap;
+    vertical-align: middle;
+    box-sizing: border-box !important;
+}
+
+body:not(#main):not(.page-product-list):not(.page-product-detail) [class^="btnEm"]:not(.disabled):hover,
+body:not(#main):not(.page-product-list):not(.page-product-detail) a[class^="btnEm"]:not(.disabled):hover {
+    background: #77797d !important;
+    text-decoration: none !important;
+}
+
+/* .btnBasic 계열 */
+body:not(#main):not(.page-product-list):not(.page-product-detail) [class^="btnBasic"],
+body:not(#main):not(.page-product-list):not(.page-product-detail) a[class^="btnBasic"],
+body:not(#main):not(.page-product-list):not(.page-product-detail) button[class^="btnBasic"] {
+    min-height: var(--button-height) !important;
+    padding: 12px 22px !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-small) !important;
+    background: #f0f0f0 !important;
+    color: var(--color-text) !important;
+    font-family: inherit !important;
+    font-size: clamp(14px, 0.9vw, 16px) !important;
+    line-height: 1.4 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: background-color var(--transition-base) !important;
+    cursor: pointer;
+    text-decoration: none !important;
+    white-space: nowrap;
+    vertical-align: middle;
+    box-sizing: border-box !important;
+}
+
+body:not(#main):not(.page-product-list):not(.page-product-detail) [class^="btnBasic"]:not(.disabled):hover,
+body:not(#main):not(.page-product-list):not(.page-product-detail) a[class^="btnBasic"]:not(.disabled):hover {
+    background: #e5e5e5 !important;
+    text-decoration: none !important;
+}
+
+/* Disabled 버튼 */
+body:not(#main):not(.page-product-list):not(.page-product-detail) [class^="btn"].disabled,
+body:not(#main):not(.page-product-list):not(.page-product-detail) [class^="btn"]:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+    pointer-events: none;
+}
+
+/* focus-visible 접근성 */
+body:not(#main):not(.page-product-list):not(.page-product-detail) [class^="btn"]:focus-visible,
+body:not(#main):not(.page-product-list):not(.page-product-detail) a[class^="btn"]:focus-visible {
+    outline: 2px solid rgba(36, 36, 36, 0.3) !important;
+    outline-offset: 2px;
+}
+
+/* btnLogin - #4a5164 → var(--brand-color) */
+body:not(#main):not(.page-product-list):not(.page-product-detail) .btnLogin,
+body:not(#main):not(.page-product-list):not(.page-product-detail) a.btnLogin {
+    min-height: 52px !important;
+    width: 100% !important;
+    height: auto !important;
+    line-height: 1.4 !important;
+    padding: 14px 22px !important;
+    border: 1px solid var(--brand-color) !important;
+    border-radius: var(--radius-small) !important;
+    background: var(--brand-color) !important;
+    color: #ffffff !important;
+    font-family: inherit !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    transition: background-color var(--transition-base) !important;
+}
+
+body:not(#main):not(.page-product-list):not(.page-product-detail) .btnLogin:hover,
+body:not(#main):not(.page-product-list):not(.page-product-detail) a.btnLogin:hover {
+    background: var(--brand-color-hover) !important;
+    text-decoration: none !important;
+}
+
+/* ec-base-button 컨테이너 */
+.ec-base-button {
+    padding: 20px 0;
+}
+
+/* 모바일 버튼 그룹 */
+@media (max-width: 767px) {
+    .ec-base-button[class*="gColumn"] {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .ec-base-button[class*="gColumn"] [class^="btn"] {
+        min-width: 0;
+        flex: 1 1 calc(50% - 4px);
+        min-height: 44px !important;
+    }
+}
+
+/* ─── 14. 닫기 버튼 ─── */
+.close-button {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text);
+}
+
+.close-button::before,
+.close-button::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 20px;
+    height: 1.5px;
+    background: currentColor;
+    transform-origin: center;
+}
+
+.close-button::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.close-button::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.close-button:hover {
+    opacity: 0.7;
+}
+
+.close-button:focus-visible {
+    outline: 2px solid rgba(36, 36, 36, 0.3);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* ─── 15. 수량 버튼 (.ec-base-qty) ─── */
+.ec-base-qty {
+    display: inline-flex !important;
+    align-items: stretch !important;
+    width: auto !important;
+    margin: 0 !important;
+    position: static !important;
+    gap: 0;
+}
+
+/* 수량 input - order:2 (가운데) */
+.ec-base-qty input[type="text"] {
+    order: 2 !important;
+    width: 56px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 8px !important;
+    border: 1px solid var(--color-border) !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-radius: 0 !important;
+    text-align: center !important;
+    font-size: 14px !important;
+    box-sizing: border-box !important;
+}
+
+/* up 컨테이너: order:1 (왼쪽 = +) */
+.ec-base-qty .up,
+.ec-base-qty .qtyUp {
+    order: 1 !important;
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* down 컨테이너: order:3 (오른쪽 = -) */
+.ec-base-qty .down,
+.ec-base-qty .qtyDown {
+    order: 3 !important;
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* 수량 버튼 공통 */
+.ec-base-qty .up a,
+.ec-base-qty .down a,
+.ec-base-qty .qtyUp a,
+.ec-base-qty .qtyDown a,
+.ec-base-qty .up button,
+.ec-base-qty .down button,
+.ec-base-qty .qtyUp button,
+.ec-base-qty .qtyDown button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    border: 1px solid var(--color-border) !important;
+    background: var(--color-background-subtle) !important;
+    cursor: pointer;
+    padding: 0 !important;
+    position: relative !important;
+    font-size: 0 !important;
+    text-indent: -9999px;
+    box-sizing: border-box !important;
+    transition: background-color var(--transition-base);
+}
+
+.ec-base-qty .up a:hover,
+.ec-base-qty .qtyUp a:hover,
+.ec-base-qty .up button:hover,
+.ec-base-qty .qtyUp button:hover,
+.ec-base-qty .down a:hover,
+.ec-base-qty .qtyDown a:hover,
+.ec-base-qty .down button:hover,
+.ec-base-qty .qtyDown button:hover {
+    background: var(--color-border-light) !important;
+}
+
+/* + 버튼 가로선 */
+.ec-base-qty .up a::before,
+.ec-base-qty .qtyUp a::before,
+.ec-base-qty .up button::before,
+.ec-base-qty .qtyUp button::before {
+    content: "" !important;
+    position: absolute;
+    width: 14px;
+    height: 2px;
+    background: var(--color-text);
+    text-indent: 0;
+}
+
+/* + 버튼 세로선 */
+.ec-base-qty .up a::after,
+.ec-base-qty .qtyUp a::after,
+.ec-base-qty .up button::after,
+.ec-base-qty .qtyUp button::after {
+    content: "" !important;
+    position: absolute;
+    width: 2px;
+    height: 14px;
+    background: var(--color-text);
+    text-indent: 0;
+}
+
+/* - 버튼 가로선 */
+.ec-base-qty .down a::before,
+.ec-base-qty .qtyDown a::before,
+.ec-base-qty .down button::before,
+.ec-base-qty .qtyDown button::before {
+    content: "" !important;
+    position: absolute;
+    width: 14px;
+    height: 2px;
+    background: var(--color-text);
+    text-indent: 0;
+}
+
+/* 이미지 숨김 */
+.ec-base-qty .up a img,
+.ec-base-qty .down a img,
+.ec-base-qty .qtyUp a img,
+.ec-base-qty .qtyDown a img,
+.ec-base-qty .up button img,
+.ec-base-qty .down button img,
+.ec-base-qty .qtyUp button img,
+.ec-base-qty .qtyDown button img {
+    display: none !important;
+}
+
+/* up: 왼쪽 border-radius */
+.ec-base-qty .up a,
+.ec-base-qty .qtyUp a,
+.ec-base-qty .up button,
+.ec-base-qty .qtyUp button {
+    border-radius: var(--radius-small) 0 0 var(--radius-small) !important;
+}
+
+/* down: 오른쪽 border-radius */
+.ec-base-qty .down a,
+.ec-base-qty .qtyDown a,
+.ec-base-qty .down button,
+.ec-base-qty .qtyDown button {
+    border-radius: 0 var(--radius-small) var(--radius-small) 0 !important;
+}
+
+/* ─── 16. 모바일 사이드 메뉴 ─── */
+
+/* 햄버거 버튼 */
+.mobile-menu-btn {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.mobile-menu-btn span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--color-text);
+    transition: transform var(--transition-base), opacity var(--transition-base);
+    transform-origin: center;
+    pointer-events: none;
+}
+
+.mobile-menu-btn[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+}
+
+.mobile-menu-btn[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.mobile-menu-btn[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+}
+
+.mobile-menu-btn:focus-visible {
+    outline: 2px solid rgba(36, 36, 36, 0.3);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+@media (max-width: 767px) {
+    .mobile-menu-btn {
+        display: flex;
+    }
+}
+
+/* 모바일 메뉴 overlay */
+.mobile-menu-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.mobile-menu-overlay.is-visible {
+    display: block;
+    opacity: 1;
+}
+
+/* 모바일 drawer */
+.mobile-menu-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 9999;
+    width: min(320px, 85vw);
+    height: 100%;
+    background: var(--color-white);
+    transform: translateX(100%);
+    transition: transform var(--transition-base);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -4px 0 16px rgba(0, 0, 0, 0.1);
+}
+
+.mobile-menu-drawer.is-open {
+    transform: translateX(0);
+}
+
+.mobile-menu-drawer[aria-hidden="true"] {
+    visibility: hidden;
+}
+
+.mobile-menu-drawer[aria-hidden="false"] {
+    visibility: visible;
+}
+
+.mobile-menu-drawer .drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--color-border-light);
+    position: sticky;
+    top: 0;
+    background: var(--color-white);
+    z-index: 1;
+    flex-shrink: 0;
+}
+
+.mobile-menu-drawer .drawer-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.mobile-menu-drawer .drawer-close {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: var(--color-text);
+    border-radius: 4px;
+}
+
+.mobile-menu-drawer .drawer-close::before,
+.mobile-menu-drawer .drawer-close::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 18px;
+    height: 1.5px;
+    background: currentColor;
+    transform-origin: center;
+}
+
+.mobile-menu-drawer .drawer-close::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.mobile-menu-drawer .drawer-close::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.mobile-menu-drawer .drawer-close:hover {
+    background: var(--color-background-subtle);
+}
+
+.mobile-menu-drawer .drawer-close:focus-visible {
+    outline: 2px solid rgba(36, 36, 36, 0.3);
+    outline-offset: 2px;
+}
+
+.mobile-menu-drawer .drawer-body {
+    flex: 1;
+    padding: 16px 0;
+    overflow-y: auto;
+}
+
+.mobile-menu-drawer .drawer-section {
+    padding: 0 20px 16px;
+    margin-bottom: 0;
+}
+
+.mobile-menu-drawer .drawer-section + .drawer-section {
+    border-top: 1px solid var(--color-border-light);
+    padding-top: 16px;
+}
+
+.mobile-menu-drawer .drawer-section-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.mobile-menu-drawer .drawer-nav-list {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.mobile-menu-drawer .drawer-nav-list li {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+.mobile-menu-drawer .drawer-nav-list a {
+    display: flex;
+    align-items: center;
+    padding: 13px 0;
+    font-size: 15px;
+    color: var(--color-text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-border-light);
+    transition: color var(--transition-base);
+    min-height: 44px;
+}
+
+.mobile-menu-drawer .drawer-nav-list li:last-child a {
+    border-bottom: 0;
+}
+
+.mobile-menu-drawer .drawer-nav-list a:hover {
+    color: var(--brand-color-hover);
+    text-decoration: none !important;
+}
+
+/* body 스크롤 잠금 */
+body.is-mobile-menu-open {
+    overflow: hidden !important;
+    touch-action: none;
+    position: fixed;
+    width: 100%;
+}
+
+/* prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    .mobile-menu-drawer,
+    .mobile-menu-overlay,
+    .mobile-menu-btn span {
+        transition: none !important;
+    }
+}
+
+/* ─── 17. 접근성 ─── */
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+:focus-visible {
+    outline: 2px solid rgba(36, 36, 36, 0.4);
+    outline-offset: 2px;
+}
+
+/* 모바일 터치 최소 44px */
+@media (max-width: 767px) {
+    .ec-base-button [class^="btn"],
+    .ec-base-button a[class^="btn"] {
+        min-height: 44px !important;
+    }
+}
