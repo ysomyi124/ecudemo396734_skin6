@@ -1,0 +1,19 @@
+﻿# VS Code SFTP 접속정보
+.vscode/sftp.json
+
+# Claude Code 개인 설정
+.claude/settings.local.json
+
+# 운영체제 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 임시 파일
+*.log
+*.tmp
+*.bak
+*.zip
+
+# Node.js
+node_modules/
